@@ -1,6 +1,32 @@
-  body{
-        background-color: rgb(26, 24, 24);
-        color: white;
+ :root {
+
+    /* NIGHT MODE COLORS */
+
+    --background-color: #171717;
+    --header-color: #292929;
+    --text-color: white;
+    --sidebar-color: #111111;
+    --button-color: #333333;
+    --border-color: white;
+
+}
+body.light-mode {
+
+    --background-color: #fff0f5;
+    --header-color: #ffe0eb;
+    --text-color: #593747;
+    --sidebar-color: #ffdae7;
+    --button-color: #f7c5d7;
+    --border-color: #a84d70;
+
+}
+ 
+ body{
+
+        background-color: var(--background-color);
+        color: var(--text-color);
+
+        transition: background-color 0.3s, color 0.3s;
         font-family: Arial;
 
       }
@@ -58,6 +84,10 @@
   align-items: center;
 
   background: linear-gradient(90deg, #171717, #292929, #171717);
+  background: var(--header-color);
+  color: var(--text-color);
+
+  transition: background 0.3s, color 0.3s;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
     
     top: 0;
@@ -133,6 +163,11 @@
 
   cursor: pointer;
   transition: 0.3s;
+  
+    background-color: var(--button-color);
+    color: var(--text-color);
+    border: 2px solid var(--border-color);
+
 }
 
 .menu-button:hover {
@@ -152,6 +187,10 @@
 
     background: linear-gradient(180deg, #292929, #111111);
     box-shadow: -5px 0 20px rgba(0,0,0,0.5);
+     background: var(--sidebar-color);
+    color: var(--text-color);
+
+    transition: background 0.3s, color 0.3s, right 0.3s ease;
 
     padding: 25px;
     box-sizing: border-box;
@@ -176,4 +215,73 @@
 
     font-size: 25px;
     cursor: pointer;
+}
+/* THEME CONTROL */
+
+.theme-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-color);
+}
+
+
+/* TOGGLE BUTTON */
+
+.theme-toggle {
+    width: 75px;
+    height: 35px;
+    border-radius: 30px;
+    border: none;
+
+    background: #444;
+    position: relative;
+
+    cursor: pointer;
+    transition: background 0.4s;
+}
+
+
+/* TOGGLE CIRCLE */
+
+.toggle-circle {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+
+    background: white;
+
+    transition: transform 0.4s ease;
+}
+
+
+/* ICONS */
+
+.toggle-icon {
+    position: absolute;
+    top: 8px;
+    font-size: 16px;
+}
+
+.sun {
+    left: 8px;
+}
+
+.moon {
+    right: 8px;
+}
+
+
+/* DAY MODE SWITCH */
+
+body.light-mode .theme-toggle {
+    background: #d66b91;
+}
+
+body.light-mode .toggle-circle {
+    transform: translateX(40px);
 }
