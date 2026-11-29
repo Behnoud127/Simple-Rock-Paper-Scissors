@@ -100,3 +100,22 @@
       function toggleSidebar() {
     document.getElementById("sidebar").classList.toggle("active");
 }
+
+
+const themeButton = document.getElementById('theme-button');
+
+themeButton.addEventListener('click', function() {
+
+    document.body.classList.toggle('light-mode');
+
+    if (document.body.classList.contains('light-mode')) {
+
+        themeButton.setAttribute('aria-label', 'Switch to night mode');
+
+    } else {
+
+        themeButton.setAttribute('aria-label', 'Switch to day mode');
+
+    }
+
+});
