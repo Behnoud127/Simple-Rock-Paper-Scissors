@@ -64,7 +64,7 @@
       updateScoreElement();
       document.querySelector('.js-result').innerHTML = result;
 
-      document.querySelector('.js-moves').innerHTML = `You <img src="pics/${playerMove.toLowerCase()}-emoji.png" class="game-pic"> - Computer <img src="pics/${computerMove.toLowerCase()}-emoji.png" class="game-pic">`;
+      document.querySelector('.js-moves').innerHTML = `You <img src="pics/${playerMove}-emoji.png" class="game-pic"> - Computer <img src="pics/${computerMove}-emoji.png" class="game-pic">`;
 
       
        
